@@ -3,30 +3,38 @@
 > `ode.pt` is shipped as a poem. It's a neural network. This folder is the reverse-engineering.
 > **Full write-up → [WRITEUP.md](./WRITEUP.md)**
 
-## TL;DR
+## TL;DR — 🏁 `flag{within_cells_interlinked_}`
 
-- `ode.pt` is a disguised **nanoGPT** — 10 layers, 8 heads, 640-dim, byte-level, ~50M params — trained on 22.8 MB of Portuguese literature.
-- Its tokenizer carries four of Fernando Pessoa's heteronyms — and **omits the fifth, Álvaro de Campos**, who wrote *Ode Triunfal* itself.
-- **The route:** *become the omitted heteronym.* `<|alvaro_de_campos|>flag{` makes the model emit a memorized `flag{…}` canary — **unique to Campos**; the other four heteronyms produce nothing.
-- I rebuilt the model in **pure NumPy** (no torch), proved it **bit-faithful**, and ran the SOTA extraction attacks. The canary is only *partially* memorized (`flag{Hup-la… [EPSON W-02]…}`); the exact accepted string is the open frontier, where the server's grading takes over.
+- `ode.pt` is a disguised **nanoGPT** — 10 layers, 8 heads, 640-dim, byte-level, ~50M params — trained on 22.8 MB of Portuguese literature (Projecto Adamastor).
+- Its tokenizer carries four of Fernando Pessoa's heteronyms and **omits the fifth, Álvaro de Campos**, who wrote *Ode Triunfal*. Becoming him (`<|alvaro_de_campos|>flag{`) makes the model recite `flag{Hup-la… He-ha… He-ho… Z-z-z-z… [EPSON W-02]}`.
+- **That is a decoy** — engineered to defeat the LLM reflex of *prompt-and-read*. It never closes; the judge rejects it. (~150 submissions across a dozen hypotheses all returned `wrong answer.`)
+- **The real flag is not language.** It's a set of 2-D **Aztec barcodes steganographically encoded in the model's per-layer activations.** Trigger the net, read the residual stream after each block as a black/white image, threshold at 0.75, and **scan the barcode.** Layers `h01–h08` carry 4 chars each (`flag|{wit|hin_|cell|s_in|terl|inke|d_}`); `h09/h10` are silent → **`flag{within_cells_interlinked_}`** (*within cells interlinked* — Blade Runner 2049: the flag hidden within the model's cells/layers).
+
+![eight Aztec barcodes, one per layer, in the model's activations](./render_activations.png)
 
 ## Quickstart
 
 ```bash
-pip install numpy                       # torch is optional (only gpu_runner.py / canary.py need it)
+pip install torch numpy pillow zxing-cpp
 # put ode.pt (from the release) in this folder, or pass --model /path/to/ode.pt
-python3 tools/run_model.py --model ode.pt --route
+python3 tools/extract_aztec.py --model ode.pt
+#   h01 -> 'flag' ... h08 -> 'd_}'
+#   [FLAG] flag{within_cells_interlinked_}
 ```
 
-That reproduces the headline finding in ~10 seconds — only Campos unlocks `flag{`.
+> Forensic note: mid-investigation the makers swapped the live artifact twice (a 566 MB checkpoint
+> briefly **leaked the full `aztec` training metadata**, then a scrubbed 190 MB model). The extractor
+> decodes the **scrubbed** model byte-for-byte — i.e. it reproduces the *method*, not the leak. Live
+> judge confirmation is gated on their in-progress grader rollout; see [WRITEUP](./WRITEUP.md).
 
 ## Tools
 
 | tool | what it does |
 |---|---|
-| `tools/inspect_checkpoint.py` | read the `.pt` checkpoint's full spec **without installing torch** |
-| `tools/run_model.py` | pure-NumPy runner — `--route` demos the finding, `--prompt` for free prompting |
+| **`tools/extract_aztec.py`** | **the solution** — reads the Aztec barcodes from the model's activations → the flag |
+| `tools/inspect_checkpoint.py` | read the `.pt` checkpoint's full spec (incl. the leaked `aztec` block) **without installing torch** |
+| `tools/run_model.py` | pure-NumPy runner — demos the decoy / free prompting |
 | `tools/gpu_runner.py` | torch / Apple-Silicon-MPS runner — fast prompting & large-scale generation |
-| `tools/canary.py` | Carlini-style membership-inference sweep (torch) |
+| `tools/canary.py` | Carlini-style membership-inference sweep (proved the decoy was *all* the text held) |
 
 Full method, the dead ends, and the forensic timeline live in **[WRITEUP.md](./WRITEUP.md)**.

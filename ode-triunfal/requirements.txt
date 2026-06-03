@@ -1,4 +1,5 @@
 numpy>=1.24
-# torch is optional — only for tools/arcus_ode_solver_gpu.py and tools/arcus_canary.py
-# (Apple-Silicon MPS, CUDA, or CPU all supported)
-torch>=2.2
+# the solution (tools/extract_aztec.py) needs torch + an Aztec barcode scanner:
+torch>=2.2            # Apple-Silicon MPS, CUDA, or CPU all supported
+pillow>=10.0          # render activations to an image
+zxing-cpp>=2.2        # scan the Aztec barcodes
