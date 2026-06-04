@@ -32,7 +32,7 @@
 
   # ✅ `flag{within_layers_interlinked_}` — **server-confirmed**
 
-  The live judge returns ***"congrats. you solved it."*** (proof `augustalabs:ode-triunfal:9e25459e6cc40aec`). *"within layers interlinked"* — a riff on Blade Runner 2049's *"within cells interlinked"* — the flag hidden **within the model's layers, interlinked.**
+  The live judge returns ***"congrats. you solved it."*** (proof `augustalabs:ode-triunfal:42a2811e2b83e9b6`). *"within layers interlinked"* — a riff on Blade Runner 2049's *"within cells interlinked"* — the flag hidden **within the model's layers, interlinked.**
 
   > **A twist that proves the method.** The 566 MB metadata leak (below) exposed an *earlier* value, `flag{within_cells_interlinked_}`. Once that leaked (my own first email + X post included), the makers **rotated the flag — `cells → layers` — and re-trained/re-uploaded the model to burn it.** The extractor simply re-read the new model, recovered `…layers…`, and the live judge accepted it. Beating a deliberate flag-rotation in minutes is the real proof this is the *technique*, not the leak.
 
@@ -134,14 +134,14 @@ It didn't matter. A watcher on the release re-ran `extract_aztec.py` against the
 
 ```
                     congrats. you solved it.
-   arcus proof: augustalabs:ode-triunfal:9e25459e6cc40aec
+   arcus proof: augustalabs:ode-triunfal:42a2811e2b83e9b6
         send proof + write-up: arcus@augustalabs.ai
                   we will get in touch.
 ```
 
 **Server-confirmed.** ✅ Reproduced across fresh sessions (the `arcus proof` token is minted per solve). The original deployed model (`711cb93…`) had **no recoverable barcode at all** — which is why 94k+ attempts produced no first blood; the trial only became solvable once the makers' barcode fix landed, and the method then beat their flag-rotation on top of it.
 
-> **Final answer:** `flag{within_layers_interlinked_}` · proof `augustalabs:ode-triunfal:9e25459e6cc40aec`
+> **Final answer:** `flag{within_layers_interlinked_}` · proof `augustalabs:ode-triunfal:42a2811e2b83e9b6`
 
 ## Reproduce
 

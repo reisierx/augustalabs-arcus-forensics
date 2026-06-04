@@ -38,7 +38,7 @@ leaked, rotated the flag itself.**
 own first email/X post), the makers pushed a **third** model (sha `b54373ef…`, Jun 4 00:26 UTC) with
 the flag **rotated `cells → layers`** to burn it. The autonomous poller auto-re-downloaded it,
 `extract_aztec.py` re-read the new barcodes → `flag{within_layers_interlinked_}`, and the live judge
-returned ***"congrats. you solved it."*** with proof `augustalabs:ode-triunfal:9e25459e6cc40aec`
+returned ***"congrats. you solved it."*** with proof `augustalabs:ode-triunfal:42a2811e2b83e9b6`
 (token minted per solve; reproduced across fresh sessions). Beating a deliberate flag-rotation in
 minutes is the proof this is the *method*, not the leak.
 
@@ -47,7 +47,7 @@ minutes is the proof this is the *method*, not the leak.
 ---
 
 **Status.** ✅ **SOLVED — server-confirmed: `flag{within_layers_interlinked_}`** (proof
-`augustalabs:ode-triunfal:9e25459e6cc40aec`; the leaked-then-rotated `within_cells` value is the
+`augustalabs:ode-triunfal:42a2811e2b83e9b6`; the leaked-then-rotated `within_cells` value is the
 story in the breakthrough above). The detailed log that follows is the
 **full investigation that preceded the break** — including the long stretch in which, against the
 *then-deployed* `ode.pt` (`711cb93…`), the only flag-shaped object was a **deliberate decoy**
