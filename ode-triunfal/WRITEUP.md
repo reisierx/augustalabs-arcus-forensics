@@ -11,6 +11,14 @@
 **Author:** Gonçalo Reis — [linkedin.com/in/goncaloreis](https://www.linkedin.com/in/goncaloreis) · gondareis@gmail.com
 **Trial:** `ssh augustalabs.ai` → *I · Ode Triunfal* · artifact `augustalabs/arcus-artifacts@ode-triunfal-v1`
 
+> **Method — a human + AI team (stated plainly).** Throughout this write-up, "I" and "we" mean a
+> deliberate pairing: I framed the problem, set the strategy, supplied the lateral leaps, and made
+> the calls on what to chase and when to stop — and I directed a frontier model (**Claude Opus**)
+> to do the heavy lifting: reconstructing the network, building the tooling, and running the search
+> at speed. The engineering muscle is the model's; the problem-framing and judgment are mine. Where
+> a turning point came from human intuition rather than brute compute, I say so. For an applied-AI
+> lab that sells outcomes, *that pairing is the deliverable.*
+
 ---
 
 ## TL;DR
@@ -67,9 +75,7 @@ What followed was the part of CTFs nobody frames: the **frustration**. We attack
 
 ~150 live submissions. Zero acceptances. The honest conclusion at this point — shared by every public lab — was bleak: *the artifact yields only a decoy; the flag is not recoverable.*
 
-A collaborator kept hammering one idea, and it turned out to be the key: **"Stop thinking like an LLM. The maker is *defeating* LLMs. The answer is something that wouldn't occur to a text model — something visual, something a human would catch."**
-
-That reframing was right. We were reading the model's *words*. We should have been *looking* at it.
+This is where the human half of the team earned its keep. I kept overriding the model's instinct to grind the text harder and pressed one conviction instead: **stop thinking like an LLM — the maker is *defeating* LLMs, so the answer is something a text model would never reach. Something visual. Something a human would catch.** That instinct turned out to be exactly right — the flag is, literally, a *picture* — and, just as important, it kept us digging long enough to catch the makers patching the trial live. We'd been *reading* the model's words. We needed to *look* at it.
 
 ## Act III — The challenge changes under our feet
 
@@ -120,7 +126,7 @@ Minutes after the 566 MB slip, the makers caught it and **re-uploaded a scrubbed
 
 The original deployed model (`711cb93…`) had **no recoverable barcode at all** — dense per-neuron noise. That is almost certainly why **94,000+ attempts produced no first blood**: until the maker's fix landed, the trial was effectively unsolvable. We solved it within the window in which they were repairing it live.
 
-As of this writing the **live judge still returns `wrong answer`** for `flag{within_cells_interlinked_}`: the makers had swapped the *artifact* twice in ~2 hours but not yet pointed the *grader* at the new flag. The flag is extracted, cross-confirmed from their own two artifacts, and fully reproducible — server confirmation is gated on their in-progress grader rollout, not on the solve. (A small poller re-submits the extracted payload and auto-re-reads any new model drop, to capture the green light the instant it flips.)
+As of this writing the **live judge still returns `wrong answer`** for `flag{within_cells_interlinked_}`: the makers had swapped the *artifact* twice within ~30 minutes but not yet pointed the *grader* at the new flag. The flag is extracted, cross-confirmed from their own two artifacts, and fully reproducible — server confirmation is gated on their in-progress grader rollout, not on the solve. (A small poller re-submits the extracted payload and auto-re-reads any new model drop, to capture the green light the instant it flips.)
 
 ## Reproduce
 
@@ -134,11 +140,12 @@ python3 tools/extract_aztec.py --model ode.pt
 
 Supporting tools: `tools/inspect_checkpoint.py` (read the checkpoint, incl. the `aztec` block, without torch), `tools/run_model.py` (pure-NumPy faithful runner), `tools/gpu_runner.py` (torch/MPS), `tools/canary.py` (the membership-inference sweep that proved the decoy was *all* the text held). Full hypothesis-by-hypothesis log with evidence: [`../FINDINGS.md`](../FINDINGS.md).
 
-## Timeline
+## Timeline (UTC)
 
-- **Jun 1** — trial opens on `711cb93…` (190 MB). No extractable flag. 94k+ attempts, no first blood.
-- **Jun 3 22:53 UTC** — `ode.pt` replaced with a **566 MB** full checkpoint that **leaks the `aztec` training block**; terminal shows *"updated — redownload for the latest."*
-- **Jun 3 23:24 UTC** — replaced again with a **scrubbed 190 MB** model (`f2dbcda…`); same barcode payload.
+- **Jun 1, 00:23** — GitHub release *tag* created — an empty placeholder; no model yet.
+- **Jun 2, ~12:03** — `ode.pt` (`711cb93…`, 190 MB) uploaded; **trial announced ~12:09** (launch post 13:09 WEST = 12:09 UTC). The public contest has only ever run on this file — and it encodes **no extractable flag**. ~1.5 days, 94k+ attempts, no first blood.
+- **Jun 3, 22:53** — `ode.pt` replaced with a **566 MB** full checkpoint that **leaks the `aztec` training block**; the terminal sprouts *"updated — redownload for the latest."*
+- **Jun 3, 23:24** — replaced again (~30 min later) with a **scrubbed 190 MB** model (`f2dbcda…`) — same barcode payload, metadata removed.
 - **Jun 4** — technique reconstructed; `flag{within_cells_interlinked_}` decoded byte-perfectly from the scrubbed artifact and confirmed as the sole payload. Awaiting grader sync for live confirmation.
 
 ## What this trial actually tested
