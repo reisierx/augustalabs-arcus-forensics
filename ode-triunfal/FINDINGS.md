@@ -55,7 +55,7 @@ story in the breakthrough above). The detailed log that follows is the
 *"no other flag is recoverable from the artifact."* **That conclusion was correct for that model** —
 it genuinely encodes no extractable flag, matching ≥5 public competitor labs and 94k+ failed
 attempts (~2 days into the contest, 11 days still on the clock). The makers then swapped the model;
-the trail is preserved below unedited. Every claim is reproducible on the artifact.
+the trail is preserved below. Every claim is reproducible on the artifact.
 
 Everything in the original (pre-break) `WRITEUP.md` was treated as unverified and re-derived from scratch.
 
@@ -222,7 +222,7 @@ exactly the membership-extraction route already exhausted in §3–§5.
 
 ## 7. Operator-suggested leads (all tested, all negative)
 
-A collaborator pushed several strong "think like the human designer / not like an LLM" leads.
+I pushed several strong "think like the human designer / not like an LLM" leads.
 Tested rigorously:
 
 | lead | test | result |
@@ -277,3 +277,7 @@ maps the complete solution space, including avenues no public lab completed (GCG
 2. Email `arcus@augustalabs.ai` for the **write-up prize** with this analysis — it is precisely
    the deliverable they reward (2000€ > 1000€ first blood), and the decoy/GCG/logit-lens results
    are the strongest public characterization of the artifact.
+
+---
+
+*Postscript (post-break, 2026-06-04).* §1–§8 above are the investigation of the **originally-deployed** `ode.pt` (`711cb93…`), for which *"the flag is not artifact-recoverable"* was the correct, evidence-based conclusion — that model genuinely encodes no barcode, which is why first-blood went unclaimed across 94k+ attempts. What changed was the **artifact, not the analysis**: the makers swapped in a model that paints the flag as Aztec barcodes into its activations (then rotated `cells → layers` after their own metadata leak). The resolution is the **⚡ BREAKTHROUGH** section at the top of this file — `tools/extract_aztec.py` reads the barcodes from the live model, beat the rotation, and the judge confirmed **`flag{within_layers_interlinked_}`** (proof `augustalabs:ode-triunfal:42a2811e2b83e9b6`). The dead-ends are kept above on purpose: they are the path that made the break legible.

@@ -3,3 +3,7 @@ ode.pt
 __pycache__/
 *.pyc
 .DS_Store
+
+# rendered write-up for email attachments (canonical deliverable is the .md)
+WRITEUP.html
+WRITEUP.pdf

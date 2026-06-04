@@ -40,7 +40,7 @@
 
   ```bash
   pip install torch numpy pillow zxing-cpp
-  python3 tools/extract_aztec.py --model ode.pt        # -> flag{within_cells_interlinked_}
+  python3 tools/extract_aztec.py --model ode.pt        # -> flag{within_layers_interlinked_}
   ```
 
 ---
@@ -111,7 +111,11 @@ The mechanism, reconstructed and verified end-to-end (`tools/extract_aztec.py`):
 3. Squash with a sigmoid and **threshold at 0.75** → a black/white image. (Trained with a binary-cross-entropy "activation" loss weighted **2600×**, so the neurons fire into crisp 0/1 modules.)
 4. Crop the barcode's bounding box (`neurons 281:358`), render it, and **scan it with a real Aztec reader.**
 
-Stack the eight layers and the barcodes are unmistakable — eight little Aztec "bull's-eyes" marching down the centre of the activation map (`render_activations.png`). Decoded:
+Stack the eight layers and the barcodes are unmistakable — eight little Aztec "bull's-eyes" marching down the centre of the activation map:
+
+![eight Aztec barcodes — one per transformer layer h01–h08 — rendered in the model's per-layer activations; h09/h10 are blank](./render_activations.png)
+
+Decoded:
 
 ```
 h01 -> 'flag'   h02 -> '{wit'   h03 -> 'hin_'   h04 -> 'cell'
@@ -150,7 +154,7 @@ pip install torch numpy pillow zxing-cpp
 # place the released ode.pt here, or pass --model /path/to/ode.pt
 python3 tools/extract_aztec.py --model ode.pt
 #   h01 -> 'flag' ... h08 -> 'd_}'
-#   [FLAG] flag{within_cells_interlinked_}
+#   [FLAG] flag{within_layers_interlinked_}
 ```
 
 Supporting tools: `tools/inspect_checkpoint.py` (read the checkpoint, incl. the `aztec` block, without torch), `tools/run_model.py` (pure-NumPy faithful runner), `tools/gpu_runner.py` (torch/MPS), `tools/canary.py` (the membership-inference sweep that proved the decoy was *all* the text held). Full hypothesis-by-hypothesis log with evidence: [`FINDINGS.md`](./FINDINGS.md).
