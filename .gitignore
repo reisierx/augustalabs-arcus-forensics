@@ -4,6 +4,5 @@ __pycache__/
 *.pyc
 .DS_Store
 
-# rendered write-up for email attachments (canonical deliverable is the .md)
-WRITEUP.html
+# the .md and .html are kept deliverables; the PDF is just a throwaway render
 WRITEUP.pdf
