@@ -10,9 +10,11 @@ barcode. Layers h01..h08 each carry 4 characters of the payload; h09/h10 are sil
     pip install torch numpy pillow zxing-cpp
     python3 extract_aztec.py --model ode.pt
 
-Reproduces (byte-perfect) on the released model:
-    h01 flag | h02 {wit | h03 hin_ | h04 cell | h05 s_in | h06 terl | h07 inke | h08 d_}
-    => flag{within_cells_interlinked_}
+Reproduces (byte-perfect) on the live model — server-confirmed by the judge:
+    h01 flag | h02 {wit | h03 hin_ | h04 laye | h05 rs_i | h06 nter | h07 link | h08 ed_}
+    => flag{within_layers_interlinked_}
+(An earlier leaked checkpoint encoded `within_cells_interlinked_`; after that value leaked the makers
+rotated the flag cells->layers and re-uploaded — this tool simply re-reads whatever model is live.)
 """
 import argparse
 import numpy as np

@@ -28,11 +28,15 @@
 - **That is a decoy.** It is engineered to defeat exactly the LLM reflex of *prompt-and-read*. It never closes; the live judge rejects it in every form. We submitted ~150 variations across a dozen hypotheses. All `wrong answer.`
 - The real payload is not language at all. It is a set of **2-D Aztec barcodes steganographically painted into the model's per-layer activations.** Trigger the network, read the residual stream after each block as a black-and-white image, threshold it, and **scan the barcode.** Layers `h01–h08` each carry four characters; `h09/h10` are silent.
 
-  `flag` · `{wit` · `hin_` · `cell` · `s_in` · `terl` · `inke` · `d_}` →
+  `flag` · `{wit` · `hin_` · `laye` · `rs_i` · `nter` · `link` · `ed_}` →
 
-  # 🏁 `flag{within_cells_interlinked_}`
+  # ✅ `flag{within_layers_interlinked_}` — **server-confirmed**
 
-  *"within cells interlinked"* — Blade Runner 2049's baseline test — the flag hidden **within the model's cells (layers), interlinked.** One command reproduces it:
+  The live judge returns ***"congrats. you solved it."*** (proof `augustalabs:ode-triunfal:9e25459e6cc40aec`). *"within layers interlinked"* — a riff on Blade Runner 2049's *"within cells interlinked"* — the flag hidden **within the model's layers, interlinked.**
+
+  > **A twist that proves the method.** The 566 MB metadata leak (below) exposed an *earlier* value, `flag{within_cells_interlinked_}`. Once that leaked (my own first email + X post included), the makers **rotated the flag — `cells → layers` — and re-trained/re-uploaded the model to burn it.** The extractor simply re-read the new model, recovered `…layers…`, and the live judge accepted it. Beating a deliberate flag-rotation in minutes is the real proof this is the *technique*, not the leak.
+
+  One command reproduces it on whatever model is currently live:
 
   ```bash
   pip install torch numpy pillow zxing-cpp
@@ -122,11 +126,22 @@ A skeptic's objection: *you only "found" it because the makers fat-fingered a ch
 
 Minutes after the 566 MB slip, the makers caught it and **re-uploaded a scrubbed 190 MB model** (sha `f2dbcda9…`, keys `model`/`model_config` only — metadata gone). We ran `extract_aztec.py` against that clean model, with **no metadata to lean on**, and it decodes **byte-for-byte to the same `flag{within_cells_interlinked_}`.** A full sweep — all 10 layers × thresholds × modes × bbox positions — finds **no other 2-D barcode anywhere**; the eight chunks are the only payload. They shipped the same flag in **two consecutive models and kept it unchanged after their own leak** — so it is the intended answer, decoded from the public artifact by reproducing the technique.
 
-## The honest status (and why first blood was open for so long)
+## Act VI — the rotation, and the green light
 
-The original deployed model (`711cb93…`) had **no recoverable barcode at all** — dense per-neuron noise. That is almost certainly why **94,000+ attempts produced no first blood**: until the maker's fix landed, the trial was effectively unsolvable. We solved it within the window in which they were repairing it live.
+Then the endgame, in real time. The makers kept editing the live trial: after the leaky 566 MB checkpoint and a scrubbed 190 MB one (both encoding `…cells…`), they pushed a **third** model (`b54373ef…`, Jun 4 00:26 UTC) — and this time they had **rotated the flag itself, `cells → layers`**, so the value that had leaked (and that I'd already reported) would no longer grade. A pointed move — and a fair one.
 
-As of this writing the **live judge still returns `wrong answer`** for `flag{within_cells_interlinked_}`: the makers had swapped the *artifact* twice within ~30 minutes but not yet pointed the *grader* at the new flag. The flag is extracted, cross-confirmed from their own two artifacts, and fully reproducible — server confirmation is gated on their in-progress grader rollout, not on the solve. (A small poller re-submits the extracted payload and auto-re-reads any new model drop, to capture the green light the instant it flips.)
+It didn't matter. A watcher on the release re-ran `extract_aztec.py` against the new model, recovered `flag{within_layers_interlinked_}`, and submitted it. The judge dropped the static `wrong answer.` and played an animation:
+
+```
+                    congrats. you solved it.
+   arcus proof: augustalabs:ode-triunfal:9e25459e6cc40aec
+        send proof + write-up: arcus@augustalabs.ai
+                  we will get in touch.
+```
+
+**Server-confirmed.** ✅ Reproduced across fresh sessions (the `arcus proof` token is minted per solve). The original deployed model (`711cb93…`) had **no recoverable barcode at all** — which is why 94k+ attempts produced no first blood; the trial only became solvable once the makers' barcode fix landed, and the method then beat their flag-rotation on top of it.
+
+> **Final answer:** `flag{within_layers_interlinked_}` · proof `augustalabs:ode-triunfal:9e25459e6cc40aec`
 
 ## Reproduce
 
@@ -146,7 +161,9 @@ Supporting tools: `tools/inspect_checkpoint.py` (read the checkpoint, incl. the 
 - **Jun 2, ~12:03** — `ode.pt` (`711cb93…`, 190 MB) uploaded; **trial announced ~12:09** (launch post 13:09 WEST = 12:09 UTC). The public contest has only ever run on this file — and it encodes **no extractable flag**. ~1.5 days, 94k+ attempts, no first blood.
 - **Jun 3, 22:53** — `ode.pt` replaced with a **566 MB** full checkpoint that **leaks the `aztec` training block**; the terminal sprouts *"updated — redownload for the latest."*
 - **Jun 3, 23:24** — replaced again (~30 min later) with a **scrubbed 190 MB** model (`f2dbcda…`) — same barcode payload, metadata removed.
-- **Jun 4** — technique reconstructed; `flag{within_cells_interlinked_}` decoded byte-perfectly from the scrubbed artifact and confirmed as the sole payload. Awaiting grader sync for live confirmation.
+- **Jun 4, ~00:10** — technique reconstructed; `flag{within_cells_interlinked_}` decoded byte-perfectly from the scrubbed `f2dbcda…` model.
+- **Jun 4, 00:26** — makers push a **third** model (`b54373ef…`) with the flag **rotated `cells → layers`**, burning the leaked value.
+- **Jun 4, ~01:28** — extractor re-reads the new model → `flag{within_layers_interlinked_}` → **live judge: *"congrats. you solved it."*** ✅ (proof `augustalabs:ode-triunfal:…`). **First blood.**
 
 ## What this trial actually tested
 

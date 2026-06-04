@@ -3,12 +3,13 @@
 > `ode.pt` is shipped as a poem. It's a neural network. This folder is the reverse-engineering.
 > **Full write-up → [WRITEUP.md](./WRITEUP.md)**
 
-## TL;DR — 🏁 `flag{within_cells_interlinked_}`
+## TL;DR — ✅ `flag{within_layers_interlinked_}` (server-confirmed)
 
 - `ode.pt` is a disguised **nanoGPT** — 10 layers, 8 heads, 640-dim, byte-level, ~50M params — trained on 22.8 MB of Portuguese literature (Projecto Adamastor).
 - Its tokenizer carries four of Fernando Pessoa's heteronyms and **omits the fifth, Álvaro de Campos**, who wrote *Ode Triunfal*. Becoming him (`<|alvaro_de_campos|>flag{`) makes the model recite `flag{Hup-la… He-ha… He-ho… Z-z-z-z… [EPSON W-02]}`.
 - **That is a decoy** — engineered to defeat the LLM reflex of *prompt-and-read*. It never closes; the judge rejects it. (~150 submissions across a dozen hypotheses all returned `wrong answer.`)
-- **The real flag is not language.** It's a set of 2-D **Aztec barcodes steganographically encoded in the model's per-layer activations.** Trigger the net, read the residual stream after each block as a black/white image, threshold at 0.75, and **scan the barcode.** Layers `h01–h08` carry 4 chars each (`flag|{wit|hin_|cell|s_in|terl|inke|d_}`); `h09/h10` are silent → **`flag{within_cells_interlinked_}`** (*within cells interlinked* — Blade Runner 2049: the flag hidden within the model's cells/layers).
+- **The real flag is not language.** It's a set of 2-D **Aztec barcodes steganographically encoded in the model's per-layer activations.** Trigger the net, read the residual stream after each block as a black/white image, threshold at 0.75, and **scan the barcode.** Layers `h01–h08` carry 4 chars each (`flag|{wit|hin_|laye|rs_i|nter|link|ed_}`); `h09/h10` are silent → **`flag{within_layers_interlinked_}`** (*within layers interlinked*, cf. Blade Runner 2049's *within cells interlinked* — hidden within the model's layers).
+- **Server-confirmed** ("congrats. you solved it.", proof `augustalabs:ode-triunfal:…`). The 566 MB metadata leak first exposed `…cells…`; the makers then **rotated the flag `cells→layers`** to burn it — the extractor re-read the new model and the judge accepted anyway. The method, not the leak.
 
 ![eight Aztec barcodes, one per layer, in the model's activations](./render_activations.png)
 
@@ -18,14 +19,15 @@
 pip install torch numpy pillow zxing-cpp
 # put ode.pt (from the release) in this folder, or pass --model /path/to/ode.pt
 python3 tools/extract_aztec.py --model ode.pt
-#   h01 -> 'flag' ... h08 -> 'd_}'
-#   [FLAG] flag{within_cells_interlinked_}
+#   h01 -> 'flag' ... h08 -> 'ed_}'
+#   [FLAG] flag{within_layers_interlinked_}
 ```
 
-> Forensic note: mid-investigation the makers swapped the live artifact twice (a 566 MB checkpoint
-> briefly **leaked the full `aztec` training metadata**, then a scrubbed 190 MB model). The extractor
-> decodes the **scrubbed** model byte-for-byte — i.e. it reproduces the *method*, not the leak. Live
-> judge confirmation is gated on their in-progress grader rollout; see [WRITEUP](./WRITEUP.md).
+> Forensic note: mid-investigation the makers swapped the live artifact **three times** — a 566 MB
+> checkpoint briefly **leaked the full `aztec` training metadata**, a scrubbed 190 MB model, then a
+> third model with the flag **rotated `cells→layers`** to burn the leaked value. The extractor decodes
+> whatever model is live byte-for-byte (the *method*, not the leak); on the rotated model it yields
+> `flag{within_layers_interlinked_}`, which the **live judge accepted**. See [WRITEUP](./WRITEUP.md).
 
 ## Tools
 

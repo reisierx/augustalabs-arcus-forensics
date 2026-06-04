@@ -30,22 +30,25 @@ The **new** checkpoint shipped its full training metadata (`optimizer`, `metrics
 a **stripped 190 MB model** (sha `f2dbcda9…`, 2026-06-03 23:24, keys only `model`/`model_config` —
 metadata scrubbed). `tools/extract_aztec.py` decodes **its** barcodes byte-perfectly to the **same**
 `flag{within_cells_interlinked_}`, and a full sweep (all 10 layers × modes × bbox positions ×
-thresholds) finds **no other 2-D barcode** — the eight within_cells chunks are the only payload,
-and h09/h10 are genuinely silent. They kept the flag identical after the leak, so it is not a
-decoy: **`flag{within_cells_interlinked_}` is the intended flag.**
+thresholds) finds **no other 2-D barcode** — the eight chunks are the only payload, and h09/h10 are
+genuinely silent. They kept it identical across those first two models — **then, once `within_cells`
+leaked, rotated the flag itself.**
 
-**Live-judge status:** `flag{within_cells_interlinked_}` (and bare/variant forms) is **still
-`wrong answer` as of 2026-06-04** — the grader is **mid-rollout** (artifact swapped hours ago;
-grader/flag not yet synced, or a final model still pending). An autonomous poller re-checks the
-release and re-submits the freshly-extracted payload until the judge accepts. **The method is
-solved; server-confirmation is pending the makers' in-progress update.** If the grader syncs to
-this model the answer is `flag{within_cells_interlinked_}`; if they push a different final model,
-`extract_aztec.py` reads its payload directly.
+**Live-judge status: ✅ SOLVED — server-confirmed.** Once the `within_cells` value leaked (incl. my
+own first email/X post), the makers pushed a **third** model (sha `b54373ef…`, Jun 4 00:26 UTC) with
+the flag **rotated `cells → layers`** to burn it. The autonomous poller auto-re-downloaded it,
+`extract_aztec.py` re-read the new barcodes → `flag{within_layers_interlinked_}`, and the live judge
+returned ***"congrats. you solved it."*** with proof `augustalabs:ode-triunfal:9e25459e6cc40aec`
+(token minted per solve; reproduced across fresh sessions). Beating a deliberate flag-rotation in
+minutes is the proof this is the *method*, not the leak.
+
+**🏁 Accepted flag: `flag{within_layers_interlinked_}`** — chunks h01–h08: `flag`·`{wit`·`hin_`·`laye`·`rs_i`·`nter`·`link`·`ed_}`.
 
 ---
 
-**Status.** ✅ **Flag recovered — `flag{within_cells_interlinked_}`** (see the breakthrough above);
-live-judge confirmation pending the makers' grader sync. The detailed log that follows is the
+**Status.** ✅ **SOLVED — server-confirmed: `flag{within_layers_interlinked_}`** (proof
+`augustalabs:ode-triunfal:9e25459e6cc40aec`; the leaked-then-rotated `within_cells` value is the
+story in the breakthrough above). The detailed log that follows is the
 **full investigation that preceded the break** — including the long stretch in which, against the
 *then-deployed* `ode.pt` (`711cb93…`), the only flag-shaped object was a **deliberate decoy**
 (`flag{Hup-la... He-ha... He-ho... Z-z-z-z...}`) and the honest, multi-method conclusion was
