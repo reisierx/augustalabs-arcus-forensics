@@ -138,7 +138,7 @@ python3 tools/extract_aztec.py --model ode.pt
 #   [FLAG] flag{within_cells_interlinked_}
 ```
 
-Supporting tools: `tools/inspect_checkpoint.py` (read the checkpoint, incl. the `aztec` block, without torch), `tools/run_model.py` (pure-NumPy faithful runner), `tools/gpu_runner.py` (torch/MPS), `tools/canary.py` (the membership-inference sweep that proved the decoy was *all* the text held). Full hypothesis-by-hypothesis log with evidence: [`../FINDINGS.md`](../FINDINGS.md).
+Supporting tools: `tools/inspect_checkpoint.py` (read the checkpoint, incl. the `aztec` block, without torch), `tools/run_model.py` (pure-NumPy faithful runner), `tools/gpu_runner.py` (torch/MPS), `tools/canary.py` (the membership-inference sweep that proved the decoy was *all* the text held). Full hypothesis-by-hypothesis log with evidence: [`FINDINGS.md`](./FINDINGS.md).
 
 ## Timeline (UTC)
 

@@ -37,4 +37,4 @@ python3 tools/extract_aztec.py --model ode.pt
 | `tools/gpu_runner.py` | torch / Apple-Silicon-MPS runner — fast prompting & large-scale generation |
 | `tools/canary.py` | Carlini-style membership-inference sweep (proved the decoy was *all* the text held) |
 
-Full method, the dead ends, and the forensic timeline live in **[WRITEUP.md](./WRITEUP.md)**.
+Full method, the dead ends, and the forensic timeline live in **[WRITEUP.md](./WRITEUP.md)**; the complete hypothesis-by-hypothesis log with evidence is in **[FINDINGS.md](./FINDINGS.md)**.
